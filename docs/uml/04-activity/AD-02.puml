@@ -1,0 +1,98 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+' Pastel palette: blue = workflow/control, green = analysis/result, yellow = data/decision,
+' purple = optional/AI, rose = failure, gray = external actors/notes/skipped.
+skinparam defaultFontColor #26364B
+skinparam ArrowColor #65758A
+skinparam ArrowFontColor #26364B
+skinparam TitleFontColor #334A65
+skinparam TitleBackgroundColor #EDF2F7
+skinparam TitleBorderColor #BBC8D6
+skinparam ClassBackgroundColor #D3E5FA
+skinparam ClassHeaderBackgroundColor #D1E2F6
+skinparam ClassBorderColor #7B899A
+skinparam ClassFontColor #26364B
+skinparam ClassAttributeFontColor #26364B
+skinparam ClassStereotypeFontColor #26364B
+skinparam stereotype {
+  CBackgroundColor #F5F7FA
+  CBorderColor #B0BAC5
+  IBackgroundColor #D1E2F6
+  IBorderColor #92A9C3
+  EBackgroundColor #FFE8B4
+  EBorderColor #C6AB73
+}
+skinparam UsecaseBackgroundColor #D3E5FA
+skinparam UsecaseBorderColor #7B899A
+skinparam UsecaseFontColor #26364B
+skinparam UsecaseStereotypeFontColor #26364B
+skinparam ActorBackgroundColor #EDF1F5
+skinparam ActorBorderColor #7B899A
+skinparam ActorFontColor #26364B
+skinparam ComponentBackgroundColor #D3E5FA
+skinparam ComponentBorderColor #7B899A
+skinparam ComponentFontColor #26364B
+skinparam CloudBackgroundColor #EDF1F5
+skinparam CloudBorderColor #7B899A
+skinparam CloudFontColor #26364B
+skinparam RectangleBorderColor #9EADBD
+skinparam RectangleFontColor #26364B
+skinparam PackageBorderColor #9EADBD
+skinparam PackageFontColor #26364B
+skinparam ActivityBackgroundColor #D3E5FA
+skinparam ActivityBorderColor #7B899A
+skinparam ActivityFontColor #26364B
+skinparam ActivityDiamondBackgroundColor #FFE8B4
+skinparam ActivityDiamondBorderColor #B29B63
+skinparam ActivityDiamondFontColor #26364B
+skinparam ActivityStartColor #53677C
+skinparam ActivityEndColor #53677C
+skinparam ParticipantBackgroundColor #D3E5FA
+skinparam ParticipantBorderColor #7B899A
+skinparam ParticipantFontColor #26364B
+skinparam SequenceBorderColor #A6B4C4
+skinparam SequenceLifeLineBorderColor #9EADBD
+skinparam SequenceLifeLineBackgroundColor #F2F6FA
+skinparam SequenceGroupBorderColor #A2AFBE
+skinparam SequenceGroupHeaderBackgroundColor #FFE8B4
+skinparam SequenceGroupHeaderFontColor #26364B
+skinparam SequenceGroupFontColor #26364B
+skinparam SequenceReferenceHeaderFontColor #26364B
+skinparam NoteBackgroundColor #EDF1F5
+skinparam NoteBorderColor #A5B0BD
+skinparam NoteFontColor #26364B
+<style>
+  groupHeader {
+    BackgroundColor #FFE8B4
+    FontColor #26364B
+  }
+</style>
+title AD-02  |  Docstring parameter checks
+footer PR Guardian   /   SRS FR-3.1-FR-3.11 / BR-10
+start
+#FFE8B4:Read applicable Python source;
+if (AST parsed?) then (yes)
+  #D2EEDB:Identify supported definitions;
+  while (More supported functions?) is (yes)
+    #FFE8B4:Extract signature and docstring;
+    if (Supported docstring pattern?) then (yes)
+      #FFE8B4:Extract signature parameter names S\nand documented parameter names D;
+      #D2EEDB:Compute missing parameters S minus D;
+      #D2EEDB:Compute extra documented parameters D minus S;
+      if (Any discrepancy?) then (yes)
+        #D2EEDB:Create normalized candidates for\neach detected discrepancy;
+        #D2EEDB:Attach location, evidence and source;
+      else (no)
+        #D2EEDB:No inconsistency detected for this rule;
+      endif
+    else (no)
+      #EDF1F5:Record unsupported / skipped case;
+    endif
+  endwhile (no)
+else (no)
+  #F7D0D9:Record parsing / file error;
+endif
+#D2EEDB:Return findings and diagnostics\nfor this source (continue other files);
+stop
+@enduml
